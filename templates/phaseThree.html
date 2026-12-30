@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 3 - Exam Submission</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef4ff, #f8faff);
+            color: #26334d;
+        }
+
+        .main-header {
+            background: linear-gradient(120deg, #4338ca, #2563eb);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, .18);
+        }
+
+        .main-card {
+            background: white;
+            border: 1px solid #e8edf7;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(31, 55, 100, .06);
+        }
+
+        .card-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #263b70;
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            color: #8994a8;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #26334d;
+            margin-top: 5px;
+        }
+
+        .upload-area {
+            border: 2px dashed #b8c8ee;
+            background: #f8faff;
+            border-radius: 15px;
+            padding: 35px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .upload-area:hover {
+            border-color: #4f46e5;
+            background: #f2f5ff;
+        }
+
+        .upload-icon {
+            font-size: 42px;
+            color: #4f46e5;
+        }
+
+        .preview-wrapper {
+            display: none;
+            background: #f8faff;
+            border: 1px solid #e1e8f5;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        #imagePreview {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(120deg, #4338ca, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 24px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            opacity: .92;
+        }
+
+        .btn-light-custom {
+            background: #eef2ff;
+            color: #4338ca;
+            border: 1px solid #dce4ff;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+
+        .status-panel {
+            display: none;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 18px;
+        }
+
+        .status-success {
+            background: #ecfdf3;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .status-processing {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #e8edf7;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #fff;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-weight: 700;
+        }
+
+        .step-text {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .step-description {
+            font-size: 11px;
+            color: #8994a8;
+        }
+
+        @media(max-width: 768px) {
+            .main-header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="main-header mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <div class="small opacity-75 mb-1">
+                    EXAM MANAGEMENT SYSTEM
+                </div>
+                <h3 class="fw-bold mb-1">
+                    <i class="bi bi-cloud-arrow-up me-2"></i>
+                    Phase 3 - Exam Submission
+                </h3>
+                <div class="small opacity-75">
+                    Upload and submit your final exam image
+                </div>
+            </div>
+
+            <div class="text-end">
+                <span class="badge bg-light text-primary px-3 py-2">
+                    PHASE 03
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENT DETAILS -->
+    <div class="main-card p-4 mb-4">
+        <div class="card-heading mb-3">
+            <i class="bi bi-person-vcard me-2"></i>
+            Student Information
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-3 col-sm-6">
+                <div class="info-label">Student Name</div>
+                <div class="info-value">{{ student_name or 'N/A' }}</div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="info-label">Username</div>
+                <div class="info-value">{{ username or 'N/A' }}</div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="info-label">Subject</div>
+                <div class="info-value">{{ subject or 'N/A' }}</div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="info-label">Exam ID</div>
+                <div class="info-value">{{ schedule_exam_id or 'N/A' }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- IMAGE UPLOAD -->
+        <div class="col-lg-7">
+            <div class="main-card p-4 h-100">
+
+                <div class="card-heading mb-2">
+                    <i class="bi bi-image me-2"></i>
+                    Upload Exam Submission Image
+                </div>
+
+                <p class="text-muted small mb-4">
+                    Select the image you want to submit. The same image
+                    will be used for all required backend API operations.
+                </p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png"
+                    hidden
+                >
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon mb-2">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+
+                    <h6 class="fw-bold mb-1">
+                        Choose an image
+                    </h6>
+
+                    <p class="text-muted small mb-2">
+                        Click here to browse JPG or PNG
+                    </p>
+
+                    <span class="badge bg-light text-secondary">
+                        Maximum size: 5 MB
+                    </span>
+                </div>
+
+                <!-- IMAGE PREVIEW -->
+                <div class="preview-wrapper mt-3" id="previewWrapper">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <div class="fw-bold small">Selected Image</div>
+                            <div class="text-muted small" id="fileName"></div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-danger"
+                            id="removeImageBtn"
+                        >
+                            <i class="bi bi-trash me-1"></i>
+                            Remove
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <img id="imagePreview" alt="Selected exam image">
+                    </div>
+
+                    <div class="text-muted small mt-2 text-center" id="fileSize"></div>
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="d-flex gap-2 flex-wrap mt-4">
+                    <button
+                        type="button"
+                        class="btn btn-primary-custom"
+                        id="submitBtn"
+                        disabled
+                    >
+                        <i class="bi bi-send me-2"></i>
+                        Submit Exam
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-light-custom"
+                        id="changeImageBtn"
+                    >
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        Change Image
+                    </button>
+                </div>
+
+                <div id="statusPanel" class="status-panel">
+                    <div class="fw-bold mb-1" id="statusTitle"></div>
+                    <div class="small" id="statusMessage"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- API FLOW -->
+        <div class="col-lg-5">
+            <div class="main-card p-4 h-100">
+
+                <div class="card-heading mb-2">
+                    <i class="bi bi-diagram-3 me-2"></i>
+                    Submission Process
+                </div>
+
+                <p class="text-muted small mb-4">
+                    After clicking Submit Exam, the backend executes
+                    these operations in sequence.
+                </p>
+
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div>
+                        <div class="step-text">Upload Image</div>
+                        <div class="step-description">
+                            POST /student/file-upload
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div>
+                        <div class="step-text">Update Exam Status</div>
+                        <div class="step-description">
+                            PUT /student/exam-status/{exam_id}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div>
+                        <div class="step-text">Submit Student Image</div>
+                        <div class="step-description">
+                            PUT /student/exam-status-student-image/{exam_id}
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex align-items-center gap-2 text-success">
+                    <i class="bi bi-shield-check fs-4"></i>
+                    <div>
+                        <div class="fw-bold small">Single Image Upload</div>
+                        <div class="text-muted small">
+                            One selected image is used throughout the process.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center text-muted small mt-4">
+        Exam Management System &bull; Phase 3
+    </div>
+
+</div>
+
+<script>
+    const RECORD_ID = {{ record_id | tojson }};
+
+    const imageInput = document.getElementById("imageInput");
+    const uploadArea = document.getElementById("uploadArea");
+    const previewWrapper = document.getElementById("previewWrapper");
+    const imagePreview = document.getElementById("imagePreview");
+    const fileName = document.getElementById("fileName");
+    const fileSize = document.getElementById("fileSize");
+
+    const submitBtn = document.getElementById("submitBtn");
+    const removeImageBtn = document.getElementById("removeImageBtn");
+    const changeImageBtn = document.getElementById("changeImageBtn");
+
+    const statusPanel = document.getElementById("statusPanel");
+    const statusTitle = document.getElementById("statusTitle");
+    const statusMessage = document.getElementById("statusMessage");
+
+    let selectedFile = null;
+    let previewUrl = null;
+
+    const MAX_SIZE = 5 * 1024 * 1024;
+
+    // --------------------------------
+    // SELECT IMAGE
+    // --------------------------------
+
+    uploadArea.addEventListener("click", () => {
+        imageInput.click();
+    });
+
+    changeImageBtn.addEventListener("click", () => {
+        imageInput.click();
+    });
+
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+            showStatus("error", "Invalid Image", "Please select a JPG or PNG image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > MAX_SIZE) {
+            showStatus("error", "File Too Large", "Image size must not exceed 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        selectedFile = file;
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+
+        imagePreview.src = previewUrl;
+        fileName.textContent = file.name;
+        fileSize.textContent = formatBytes(file.size);
+
+        previewWrapper.style.display = "block";
+        uploadArea.style.display = "none";
+
+        submitBtn.disabled = false;
+
+        hideStatus();
+
+        // Reset input so the same image can be selected again later.
+        this.value = "";
+    });
+
+    // --------------------------------
+    // REMOVE IMAGE
+    // --------------------------------
+
+    removeImageBtn.addEventListener("click", clearImage);
+
+    function clearImage() {
+
+        selectedFile = null;
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        imagePreview.src = "";
+        imageInput.value = "";
+
+        previewWrapper.style.display = "none";
+        uploadArea.style.display = "block";
+
+        submitBtn.disabled = true;
+
+        hideStatus();
+    }
+
+    // --------------------------------
+    // SUBMIT IMAGE
+    // --------------------------------
+
+    submitBtn.addEventListener("click", async function () {
+
+        if (!selectedFile) {
+            showStatus("error", "No Image Selected", "Please select an image first.");
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to submit this exam image?"
+        );
+
+        if (!confirmed) return;
+
+        const formData = new FormData();
+
+        formData.append("image", selectedFile);
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Submitting...
+        `;
+
+        showStatus(
+            "processing",
+            "Processing Submission",
+            "Uploading image and processing exam submission. Please wait..."
+        );
+
+        try {
+
+            const response = await fetch(
+                `/phaseThree/Submit/${RECORD_ID}`,
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true) {
+
+                throw new Error(
+                    result.message || "Exam submission failed."
+                );
+            }
+
+            showStatus(
+                "success",
+                "Exam Submitted Successfully",
+                result.message || "Your exam image has been submitted successfully."
+            );
+
+            // Keep the preview visible.
+            // User can select another image if needed.
+
+        } catch (error) {
+
+            showStatus(
+                "error",
+                "Submission Failed",
+                error.message || "Something went wrong. Please try again."
+            );
+
+        } finally {
+
+            submitBtn.disabled = !selectedFile;
+
+            submitBtn.innerHTML = `
+                <i class="bi bi-send me-2"></i>
+                Submit Exam
+            `;
+        }
+    });
+
+    // --------------------------------
+    // STATUS MESSAGE
+    // --------------------------------
+
+    function showStatus(type, title, message) {
+
+        statusPanel.style.display = "block";
+
+        statusPanel.className = "status-panel";
+
+        if (type === "success") {
+            statusPanel.classList.add("status-success");
+        }
+
+        if (type === "error") {
+            statusPanel.classList.add("status-error");
+        }
+
+        if (type === "processing") {
+            statusPanel.classList.add("status-processing");
+        }
+
+        statusTitle.textContent = title;
+        statusMessage.textContent = message;
+    }
+
+    function hideStatus() {
+        statusPanel.style.display = "none";
+    }
+
+    function formatBytes(bytes) {
+
+        if (bytes < 1024) {
+            return bytes + " Bytes";
+        }
+
+        if (bytes < 1024 * 1024) {
+            return (bytes / 1024).toFixed(2) + " KB";
+        }
+
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+</script>
+
+</body>
+</html>

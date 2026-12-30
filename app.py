@@ -1270,6 +1270,40 @@ from fastapi import Request
 from fastapi.responses import StreamingResponse
 import json
 
+@app.get("/phase-three/{record_id}", response_class=HTMLResponse)
+async def phase_three_page(request: Request, record_id: int):
+
+    db = SessionLocal()
+
+    try:
+        student = (
+            db.query(StudentExam)
+            .filter(StudentExam.id == record_id)
+            .first()
+        )
+
+        if not student:
+            return HTMLResponse(
+                "Student record not found",
+                status_code=404
+            )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="phaseThree.html",
+            context={
+                "request": request,
+                "record_id": student.id,
+                "student_name": student.name,
+                "username": student.username,
+                "subject": student.subject,
+                "schedule_exam_id": student.exam_id,
+                "session_id": student.session_id
+            }
+        )
+
+    finally:
+        db.close()
 
 @app.post("/submit")
 async def submit(request: Request):
