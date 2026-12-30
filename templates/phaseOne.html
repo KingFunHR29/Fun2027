@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 1 - Exam UAT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <!-- <head>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            position: fixed;
+            background: #172554;
+            padding: 25px 15px;
+            color: white;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 230px;
+            padding: 30px;
+        }
+
+        .card {
+            border: 0;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .05);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-control {
+            background: #f8fafc;
+        }
+
+        .preview {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .log {
+            background: #111827;
+            color: #a7f3d0;
+            padding: 15px;
+            border-radius: 9px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 65px;
+            }
+
+            .brand {
+                font-size: 12px;
+            }
+
+            .nav-link {
+                font-size: 11px;
+                padding: 8px 4px;
+            }
+
+            .main {
+                margin-left: 65px;
+                padding: 15px;
+            }
+        }
+    </style> -->
+
+<style>
+:root {
+    --primary: #4f46e5;
+    --secondary: #2563eb;
+    --success: #22c55e;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #f8fbff, #eef4ff);
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #172554, #1e3a8a);
+    padding: 28px 18px;
+    color: white;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 38px;
+    padding-left: 10px;
+    letter-spacing: .5px;
+}
+
+.nav-link {
+    color: #cbd5e1;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: white;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, .25);
+}
+
+.nav-link i {
+    margin-right: 9px;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    max-width: 1650px;
+}
+
+/* Page heading */
+
+.main > .d-flex:first-child {
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: white;
+    padding: 28px 30px;
+    border-radius: 22px;
+    margin-bottom: 28px !important;
+    box-shadow: 0 15px 40px rgba(37, 99, 235, .20);
+}
+
+.main > .d-flex:first-child h2 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.main > .d-flex:first-child p {
+    color: #e0e7ff !important;
+}
+
+/* =====================================
+   CARDS
+===================================== */
+
+.card {
+    background: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .07);
+    transition: .25s ease;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .10);
+}
+
+.card h5 {
+    font-size: 17px;
+    font-weight: 750;
+    color: #111827;
+    padding-bottom: 15px;
+    margin-bottom: 20px !important;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.card h5 i {
+    color: var(--primary);
+    margin-right: 7px;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-label {
+    font-weight: 650;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .35px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #111827;
+    font-size: 14px;
+    min-height: 45px;
+}
+
+.form-control:focus {
+    background: white;
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .10);
+}
+
+.form-control[readonly] {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    border-radius: 12px;
+    padding: 11px 19px;
+    font-weight: 650;
+    transition: .25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    border: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca, #1d4ed8);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border: none;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #15803d;
+    color: white;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+.preview {
+    width: 160px;
+    height: 160px;
+    max-width: 100%;
+    object-fit: cover;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    background: #f8fafc;
+    padding: 4px;
+}
+
+/* =====================================
+   STATUS
+===================================== */
+
+.status {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* =====================================
+   API RESPONSE
+===================================== */
+
+pre {
+    background: #f8fafc;
+    color: #334155;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+    max-height: 400px;
+}
+
+/* =====================================
+   EXECUTION LOGS
+===================================== */
+
+.log {
+    background: #0f172a;
+    color: #a7f3d0;
+    padding: 18px;
+    border-radius: 15px;
+    min-height: 130px;
+    max-height: 350px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    border: 1px solid #1e293b;
+}
+
+/* =====================================
+   BADGES
+===================================== */
+
+.badge {
+    border-radius: 999px;
+    font-weight: 650;
+    letter-spacing: .3px;
+}
+
+/* =====================================
+   REFERENCE PHOTO SECTION
+===================================== */
+
+#referenceStatus {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+        width: 210px;
+        padding: 22px 12px;
+    }
+
+    .main {
+        margin-left: 210px;
+        padding: 20px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .brand {
+        width: 100%;
+        font-size: 20px;
+        margin-bottom: 8px;
+        padding-left: 5px;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 9px 12px;
+        margin: 0;
+        font-size: 12px;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .nav-link i {
+        margin-right: 4px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 16px;
+        width: 100%;
+    }
+
+    .main > .d-flex:first-child {
+        padding: 23px 18px;
+        border-radius: 18px;
+        text-align: center;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center !important;
+    }
+
+    .main > .d-flex:first-child h2 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 17px;
+        border-radius: 16px;
+        margin-bottom: 18px;
+    }
+
+    .card h5 {
+        font-size: 16px;
+    }
+
+    .preview {
+        width: 140px;
+        height: 140px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .log {
+        min-height: 110px;
+        font-size: 12px;
+    }
+
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 420px) {
+
+    .main {
+        padding: 12px;
+    }
+
+    .sidebar {
+        padding: 12px 9px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+        padding: 9px 7px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .main > .d-flex:first-child h2 {
+        font-size: 19px;
+    }
+
+    .form-control {
+        font-size: 13px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+    <div class="brand">
+        <i class="bi bi-mortarboard-fill me-2"></i>
+        EXAM UAT
+    </div>
+
+    <a class="nav-link" href="/dashboard">
+        <i class="bi bi-grid-fill"></i>
+        Dashboard
+    </a>
+
+    <a class="nav-link" href="/dashboard">
+        <i class="bi bi-people-fill"></i>
+        Students
+    </a>
+
+    <a class="nav-link" href="/exam-helper/{{ student.id }}">
+        <i class="bi bi-journal-text"></i>
+        Exam Helper
+    </a>
+
+    <a class="nav-link active" href="#">
+        <i class="bi bi-person-check-fill"></i>
+        Phase 1
+    </a>
+
+</aside>
+
+    <main class="main">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Phase 1 – Face Authentication</h2>
+                <p class="text-muted mb-0">
+                    Initial face verification and exam initialization
+                </p>
+            </div>
+            <span class="badge bg-primary p-2">UAT TESTING</span>
+        </div>
+
+        <!-- STUDENT INFORMATION -->
+
+        <section class="card">
+            <h5 class="mb-3">Student Information</h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Student Name</label>
+                    <input class="form-control" value="{{ student.name or '' }}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Enrollment Number</label>
+                    <input class="form-control" value="{{ student.username or '' }}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Student ID</label>
+                    <input class="form-control" value="{{ student.student_id or '' }}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Exam ID</label>
+                    <input class="form-control" value="{{ student.exam_id or '' }}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Subject</label>
+                    <input class="form-control" value="{{ student.subject or '' }}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Exam Date</label>
+                    <input class="form-control" value="{{ student.exam_date or '' }}" readonly>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXAM CONFIGURATION -->
+
+        <section class="card">
+            <h5 class="mb-3">Exam Session Configuration</h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Schedule Exam ID</label>
+                    <input id="scheduleExamId" class="form-control" value="{{ student.question_id or '' }}" readonly>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Session ID</label>
+                    <input id="sessionId" class="form-control" readonly>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- REFERENCE PHOTO -->
+
+        <section class="card">
+            <h5 class="mb-3">Student Reference Photo</h5>
+
+            <div class="row align-items-center g-3">
+
+                <div class="col-md-3">
+                    <img id="referencePreview" class="preview" src="{{ student.reference_photo_url or '' }}"
+                        alt="Reference photo">
+                </div>
+
+                <div class="col-md-9">
+                    <label class="form-label">Reference Photo URL</label>
+
+                    <input id="referenceUrl" class="form-control mb-2" value="{{ student.reference_photo_url or '' }}"
+                        readonly>
+
+                    <small class="text-muted" id="referenceStatus">
+                        {% if student.reference_photo_url %}
+                        Reference photo loaded from student record.
+                        {% else %}
+                        Reference photo URL is not available in the student record.
+                        {% endif %}
+                    </small>
+
+                    <hr>
+
+                    <label class="form-label">
+                        Upload Replacement Reference Photo (Mismatch Testing)
+                    </label>
+
+                    <input type="file" id="replacementReference" class="form-control" accept="image/*"
+                        onchange="previewReplacement(this)">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FACE ANALYSIS -->
+
+        <section class="card">
+            <h5 class="mb-3">1. Face Analysis</h5>
+
+            <label class="form-label">Upload Analysis Image</label>
+            <input type="file" id="analyzeImage" class="form-control" accept="image/*">
+
+            <button class="btn btn-primary mt-3" onclick="analyzeFace()">
+                Run Face Analysis
+            </button>
+
+            <div id="analyzeStatus" class="status">
+                Waiting for analysis.
+            </div>
+
+            <pre id="analyzeResult" class="mt-3"></pre>
+        </section>
+
+        <!-- LIVENESS -->
+
+        <section class="card">
+            <h5 class="mb-3">2. Liveness Verification</h5>
+
+            <p class="text-muted">
+                Upload four images for each direction.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Center Images (4)</label>
+                    <input type="file" id="centerImages" class="form-control" accept="image/*" multiple>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Left Images (4)</label>
+                    <input type="file" id="leftImages" class="form-control" accept="image/*" multiple>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Right Images (4)</label>
+                    <input type="file" id="rightImages" class="form-control" accept="image/*" multiple>
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary mt-3" onclick="runLiveness()">
+                Run Liveness Check
+            </button>
+
+            <div id="livenessStatus" class="status">
+                Waiting for liveness verification.
+            </div>
+
+            <pre id="livenessResult" class="mt-3"></pre>
+        </section>
+
+        <!-- START EXAM -->
+
+        <section class="card">
+            <h5 class="mb-3">3. Start Exam</h5>
+
+            <label class="form-label">Upload Exam Start Selfie</label>
+
+            <input type="file" id="startImage" class="form-control" accept="image/*">
+
+            <button id="startExamButton" class="btn btn-success mt-3" onclick="startExam()">
+                Start Exam
+            </button>
+
+            <div id="startStatus" class="status">
+                Complete liveness verification before starting the exam.
+            </div>
+        </section>
+
+        <!-- LOGS -->
+
+        <section class="card">
+            <h5 class="mb-3">Execution Logs</h5>
+            <div id="logs" class="log">Phase 1 page initialized.</div>
+        </section>
+
+    </main>
+
+    <script>
+        // STUDENT DATA FROM DATABASE
+
+        const selectedStudent = {
+            record_id: {{ student.id | tojson }},
+            name: {{ student.name | tojson }},
+            username: {{ student.username | tojson }},
+            student_id: {{ student.student_id | tojson }},
+            exam_id: {{ student.exam_id | tojson }},
+            schedule_exam_id: {{ student.question_id | tojson }},
+            token: {{ student.bearer_token | tojson }},
+            reference_photo_url: {{ (student.reference_photo_url) | tojson }}
+        };
+
+        // Generate one session ID per page load.
+        // Reuse the same value for all Phase 1 requests.
+
+        const sessionId = Math.floor(Math.random() * 10) + 1;
+
+        document.getElementById("sessionId").value = sessionId;
+
+        let livenessPassed = true;
+
+        function addLog(message) {
+            const logs = document.getElementById("logs");
+
+            logs.textContent +=
+                "\n[" + new Date().toLocaleTimeString() + "] " + message;
+        }
+
+        function validateStudent() {
+            if (!selectedStudent.record_id) {
+                throw new Error("Student record ID is missing.");
+            }
+
+            if (!selectedStudent.student_id) {
+                throw new Error("Student ID is missing.");
+            }
+
+            if (!selectedStudent.schedule_exam_id) {
+                throw new Error("Schedule Exam ID is missing.");
+            }
+
+            if (!selectedStudent.token) {
+                throw new Error("Bearer token is missing.");
+            }
+        }
+
+        function previewReplacement(input) {
+            const file = input.files[0];
+
+            if (!file) return;
+
+            document.getElementById("referencePreview").src =
+                URL.createObjectURL(file);
+
+            document.getElementById("referenceStatus").textContent =
+                "Replacement reference image selected. It will be uploaded with the analysis request.";
+        }
+
+        async function postForm(url, formData) {
+            const response = await fetch(url, {
+                method: "POST",
+                body: formData
+            });
+
+            const text = await response.text();
+
+            let data;
+
+            try {
+                data = JSON.parse(text);
+            } catch {
+                throw new Error(text || "Invalid server response.");
+            }
+
+            if (!response.ok) {
+                throw new Error(data.detail || data.message || "Request failed.");
+            }
+
+            return data;
+        }
+
+        // FACE ANALYSIS
+
+        async function analyzeFaceDetaild() {
+            try {
+                validateStudent();
+
+                const image = document.getElementById("analyzeImage").files[0];
+
+                if (!image) {
+                    throw new Error("Please upload an analysis image.");
+                }
+
+                const formData = new FormData();
+
+                formData.append("record_id", selectedStudent.record_id);
+                formData.append("image", image);
+
+                const replacement = document.getElementById("replacementReference").files[0];
+
+                if (replacement) {
+                    formData.append("reference_file", replacement);
+                }
+
+                document.getElementById("analyzeStatus").textContent =
+                    "Running face analysis...";
+
+                addLog("Face analysis started.");
+
+                const result = await postForm("/phase-one/analyze", formData);
+
+                document.getElementById("analyzeResult").textContent =
+                    JSON.stringify(result, null, 2);
+
+                document.getElementById("analyzeStatus").textContent =
+                    "Analysis response received.";
+
+                addLog("Face analysis response received.");
+
+            } catch (error) {
+                document.getElementById("analyzeStatus").textContent =
+                    error.message;
+
+                addLog("Analysis error: " + error.message);
+            }
+        }
+
+
+        let analyzePassed = true;
+
+        async function analyzeFace() {
+
+            try {
+
+                validateStudent();
+
+                const image = document.getElementById("analyzeImage").files[0];
+
+                if (!image) {
+                    throw new Error("Please upload an analysis image.");
+                }
+
+                analyzePassed = false;
+                livenessPassed = false;
+
+                document.getElementById("startExamButton").disabled = true;
+
+                document.getElementById("analyzeStatus").textContent =
+                    "Running face analysis...";
+
+                document.getElementById("analyzeResult").textContent = "";
+
+                addLog("Face analysis started.");
+
+                const formData = new FormData();
+
+                formData.append("record_id", selectedStudent.record_id);
+                formData.append("image", image);
+
+                const response = await fetch("/phase-one/analyze", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                document.getElementById("analyzeResult").textContent =
+                    JSON.stringify(result, null, 2);
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message ||
+                        result.detail ||
+                        "Face analysis API failed."
+                    );
+                }
+
+                // Actual API response fields
+                document.getElementById("analyzeStatus").textContent =
+                    result.face_detected && result.face_match
+                        ? "Face detected and matched successfully."
+                        : "Face analysis did not pass.";
+
+                analyzePassed =
+                    result.face_detected === true &&
+                    result.face_match === true;
+
+                if (analyzePassed) {
+
+                    addLog(
+                        "Face analysis PASSED. Score: " +
+                        result.face_score
+                    );
+
+                } else {
+
+                    addLog(
+                        "Face analysis FAILED. Check API response."
+                    );
+
+                }
+
+            } catch (error) {
+
+                analyzePassed = false;
+
+                document.getElementById("analyzeStatus").textContent =
+                    error.message;
+
+                addLog("Analysis error: " + error.message);
+            }
+        }
+
+        // LIVENESS VERIFICATION
+
+        async function runLivenessDetaild() {
+            try {
+                validateStudent();
+
+                const center = document.getElementById("centerImages").files;
+                const left = document.getElementById("leftImages").files;
+                const right = document.getElementById("rightImages").files;
+
+                if (center.length !== 4 ||
+                    left.length !== 4 ||
+                    right.length !== 4) {
+                    throw new Error(
+                        "Upload exactly four images for Center, Left and Right."
+                    );
+                }
+
+                const formData = new FormData();
+
+                formData.append("record_id", selectedStudent.record_id);
+
+                for (const file of center) {
+                    formData.append("center_images", file);
+                }
+
+                for (const file of left) {
+                    formData.append("left_images", file);
+                }
+
+                for (const file of right) {
+                    formData.append("right_images", file);
+                }
+
+                document.getElementById("livenessStatus").textContent =
+                    "Running liveness verification...";
+
+                addLog("Liveness verification started.");
+
+                const result = await postForm("/phase-one/liveness", formData);
+
+                document.getElementById("livenessResult").textContent =
+                    JSON.stringify(result, null, 2);
+
+                livenessPassed = result.passed === true;
+
+                document.getElementById("startExamButton").disabled =
+                    !livenessPassed;
+
+                document.getElementById("livenessStatus").textContent =
+                    livenessPassed
+                        ? "Liveness verification passed."
+                        : "Liveness verification failed. " + (result.reason || "");
+
+                addLog(
+                    livenessPassed
+                        ? "Liveness passed."
+                        : "Liveness failed."
+                );
+
+            } catch (error) {
+                livenessPassed = false;
+
+                document.getElementById("startExamButton").disabled = true;
+
+                document.getElementById("livenessStatus").textContent =
+                    error.message;
+
+                addLog("Liveness error: " + error.message);
+            }
+        }
+
+
+
+        async function runLiveness() {
+            try {
+                validateStudent();
+
+                if (!analyzePassed) {
+                    throw new Error("Successful face analysis is required first.");
+                }
+
+                const center = [...document.getElementById("centerImages").files];
+                const left = [...document.getElementById("leftImages").files];
+                const right = [...document.getElementById("rightImages").files];
+
+                if (
+                    center.length !== 4 ||
+                    left.length !== 4 ||
+                    right.length !== 4
+                ) {
+                    throw new Error("Upload exactly four images for each direction.");
+                }
+
+                livenessPassed = false;
+
+                const button = document.querySelector(
+                    'button[onclick="runLiveness()"]'
+                );
+
+                button.disabled = true;
+                document.getElementById("startExamButton").disabled = true;
+
+                const status = document.getElementById("livenessStatus");
+                const resultBox = document.getElementById("livenessResult");
+
+                status.textContent = "Compressing 12 images...";
+                resultBox.textContent = "";
+
+                addLog("Liveness verification started.");
+
+                const formData = new FormData();
+                formData.append("record_id", selectedStudent.record_id);
+
+                let originalSize = 0;
+                let compressedSize = 0;
+
+                async function appendImages(files, fieldName) {
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+
+                        originalSize += file.size;
+
+                        const compressed = await compressImage(file);
+
+                        compressedSize += compressed.size;
+
+                        formData.append(
+                            fieldName,
+                            compressed,
+                            `${fieldName}_${i + 1}.jpg`
+                        );
+                    }
+                }
+
+                await appendImages(center, "center_images");
+                await appendImages(left, "left_images");
+                await appendImages(right, "right_images");
+
+                addLog(
+                    `Image compression completed: ${Math.round(originalSize / 1024)} KB → ${Math.round(compressedSize / 1024)} KB`
+                );
+
+                status.textContent = "Sending compressed images for liveness verification...";
+
+                const startTime = performance.now();
+
+                const response = await fetch("/phase-one/liveness", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const responseText = await response.text();
+
+                let result;
+
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    throw new Error(
+                        `Server returned HTTP ${response.status}: ${responseText.slice(0, 250)}`
+                    );
+                }
+
+                const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+
+                resultBox.textContent = JSON.stringify(result, null, 2);
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || result.detail || "Liveness API failed."
+                    );
+                }
+
+                livenessPassed = result.passed === true;
+
+                document.getElementById("startExamButton").disabled =
+                    !livenessPassed;
+
+                status.textContent = livenessPassed
+                    ? `Liveness PASSED. Response time: ${elapsed}s`
+                    : `Liveness FAILED: ${result.reason || result.message || "Unknown reason"}`;
+
+                addLog(
+                    `Liveness ${livenessPassed ? "PASSED" : "FAILED"}. Time: ${elapsed}s`
+                );
+
+            } catch (error) {
+                livenessPassed = false;
+
+                document.getElementById("startExamButton").disabled = true;
+
+                document.getElementById("livenessStatus").textContent =
+                    error.message;
+
+                addLog("Liveness error: " + error.message);
+
+            } finally {
+                const button = document.querySelector(
+                    'button[onclick="runLiveness()"]'
+                );
+
+                if (button) button.disabled = false;
+            }
+        }
+
+        // START EXAM
+
+        async function startExam() {
+            const button = document.getElementById("startExamButton");
+
+            try {
+                validateStudent();
+
+                if (!analyzePassed) {
+                    throw new Error("Face analysis must pass first.");
+                }
+
+                if (!livenessPassed) {
+                    throw new Error("Liveness verification must pass first.");
+                }
+
+                const image = document.getElementById("startImage").files[0];
+
+                if (!image) {
+                    throw new Error("Please upload the exam start selfie.");
+                }
+
+                button.disabled = true;
+                button.textContent = "Starting Exam...";
+
+                document.getElementById("startStatus").textContent =
+                    "Submitting exam start details...";
+
+                addLog("Exam start request submitted.");
+
+                const formData = new FormData();
+                formData.append("record_id", selectedStudent.record_id);
+                formData.append("image", image);
+
+                const result = await postForm(
+                    "/phase-one/start-exam",
+                    formData
+                );
+
+                document.getElementById("startStatus").textContent =
+                    JSON.stringify(result, null, 2);
+
+                addLog("Exam start response received.");
+
+            } catch (error) {
+                document.getElementById("startStatus").textContent =
+                    error.message;
+
+                addLog("Start exam error: " + error.message);
+
+            } finally {
+                button.disabled = false;
+                button.textContent = "Start Exam";
+            }
+        }
+
+        async function compressImage(file, maxWidth = 640, quality = 0.55) {
+            return new Promise((resolve, reject) => {
+                const image = new Image();
+                const objectUrl = URL.createObjectURL(file);
+
+                image.onload = () => {
+                    try {
+                        let width = image.width;
+                        let height = image.height;
+
+                        const scale = Math.min(
+                            1,
+                            maxWidth / width
+                        );
+
+                        width = Math.round(width * scale);
+                        height = Math.round(height * scale);
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        const context = canvas.getContext("2d");
+                        context.drawImage(image, 0, 0, width, height);
+
+                        canvas.toBlob(blob => {
+                            URL.revokeObjectURL(objectUrl);
+
+                            if (!blob) {
+                                reject(new Error("Image compression failed."));
+                                return;
+                            }
+
+                            resolve(blob);
+                        }, "image/jpeg", quality);
+
+                    } catch (error) {
+                        URL.revokeObjectURL(objectUrl);
+                        reject(error);
+                    }
+                };
+
+                image.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error("Unable to read image: " + file.name));
+                };
+
+                image.src = objectUrl;
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>

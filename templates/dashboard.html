@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Student Exam Dashboard
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #2563eb;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --light: #f8fafc;
+        }
+
+        body {
+            background: #f4f7ff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Header */
+
+        .dashboard-header {
+            background: linear-gradient(135deg,
+                    #4f46e5,
+                    #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(37, 99, 235, .18);
+        }
+
+        .dashboard-header h2 {
+            font-weight: 700;
+        }
+
+        .dashboard-header p {
+            opacity: .9;
+        }
+
+        /* Cards */
+
+        .stat-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .filter-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+            overflow: hidden;
+        }
+
+        /* Forms */
+
+        .form-control,
+        .form-select {
+            min-height: 48px;
+            border-radius: 12px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 0 .2rem rgba(79, 70, 229, .15);
+            border-color: #4f46e5;
+        }
+
+        /* Buttons */
+
+        .btn {
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            border: none;
+            background: linear-gradient(135deg,
+                    #4f46e5,
+                    #2563eb);
+        }
+
+        .btn-primary:hover {
+            opacity: .95;
+        }
+
+        .btn-success {
+            border: none;
+        }
+
+        /* Table */
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            font-weight: 700;
+            border-bottom: none;
+        }
+
+        .table tbody tr {
+            transition: .2s;
+        }
+
+        .table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        /* DataTables */
+
+        .dataTables_wrapper {
+            padding-top: 10px;
+        }
+
+        .dataTables_filter input {
+            border-radius: 10px !important;
+        }
+
+        .dataTables_length select {
+            border-radius: 10px !important;
+        }
+
+        /* Status */
+
+        .status-success {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .token-btn {
+            background: #f59e0b;
+            color: white;
+            border: none;
+        }
+
+        .view-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+        }
+
+        /* Mobile */
+
+        @media(max-width:768px) {
+
+            .dashboard-header {
+                text-align: center;
+            }
+
+            .dashboard-header .btn {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .stat-card {
+                margin-bottom: 15px;
+            }
+
+        }
+
+        /* Scrollbar */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 20px;
+        }
+
+        /* Smooth Animations */
+
+        * {
+            transition:
+                background .2s ease,
+                color .2s ease,
+                border .2s ease;
+        }
+
+        /* Badge Hover */
+
+        .status-success,
+        .status-danger {
+            display: inline-block;
+            transition: .3s;
+        }
+
+        .status-success:hover,
+        .status-danger:hover {
+            transform: scale(1.05);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid py-4">
+
+        <!-- Header -->
+
+        <div class="dashboard-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <div>
+
+                    <h2 class="mb-2">
+                        <i class="bi bi-mortarboard-fill me-2"></i>
+                        Student Exam Dashboard
+                    </h2>
+
+                    <p class="mb-0">
+                        Exam Monitoring & Management Panel
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <a href="/" class="btn btn-light px-4">
+
+                        <i class="bi bi-upload me-2"></i>
+                        Upload More
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="stat-icon bg-primary">
+
+                            <i class="bi bi-people-fill"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <small class="text-muted">
+                                Total Records
+                            </small>
+
+                            <h2 class="mb-0">
+                                {{ total_students }}
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="stat-icon bg-success">
+
+                            <i class="bi bi-journal-bookmark-fill"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <small class="text-muted">
+                                Total Subjects
+                            </small>
+
+                            <h2 class="mb-0">
+                                {{ total_subjects }}
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Filter Card -->
+
+        <div class="filter-card">
+
+            <div class="mb-4">
+
+                <h5 class="fw-bold">
+                    <i class="bi bi-funnel-fill me-2"></i>
+                    Search Filters
+                </h5>
+
+                <small class="text-muted">
+                    Search student records quickly
+                </small>
+
+            </div>
+
+            <form method="get" action="/dashboard">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-3">
+
+                        <input type="text" class="form-control" placeholder="Student Name" name="name"
+                            value="{{ selected_name }}">
+
+                    </div>
+
+                    <div class="col-lg-3">
+
+                        <input type="text" class="form-control" placeholder="Enrollment No" name="username"
+                            value="{{ selected_username }}">
+
+                    </div>
+
+                    <div class="col-lg-2">
+
+                        <input type="date" class="form-control" name="exam_date" value="{{ selected_date }}">
+
+                    </div>
+
+                    <div class="col-lg-2">
+
+                        <select class="form-select" name="subject">
+
+                            <option value="">
+                                All Subjects
+                            </option>
+
+                            {% for sub in subjects %}
+
+                            <option value="{{ sub.subject }}" {% if selected_subject==sub.subject %} selected {% endif
+                                %}>
+
+                                {{ sub.subject }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2">
+
+                        <button class="btn btn-primary w-100 h-100">
+
+                            <i class="bi bi-search me-2"></i>
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Action Buttons -->
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+
+            <button class="btn btn-warning text-white" id="refreshTokenBtn" onclick="refreshAllTokens()">
+
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Refresh All Bearer Tokens
+
+            </button>
+
+            <a href="/export" class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel-fill me-2"></i>
+                Export Excel
+
+            </a>
+
+            <a href="/" class="btn btn-secondary">
+
+                <i class="bi bi-cloud-upload-fill me-2"></i>
+                Upload More
+
+            </a>
+
+        </div>
+
+        <!-- Table Card Start -->
+
+        <div class="table-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="fw-bold mb-0">
+
+                    <i class="bi bi-table me-2"></i>
+
+                    Student Records
+
+                </h5>
+
+            </div>
+
+            <div class="table-responsive">
+                <table id="examTable" class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Name</th>
+
+                            <th>Enrollment</th>
+
+                            <th>Subject</th>
+
+                            <th>Date</th>
+
+                            <th>Exam Time</th>
+
+                            <th>Student ID</th>
+
+                            <th>Exam ID</th>
+
+                            <th>Question ID</th>
+                            <th>Session ID</th>
+
+                            <th>Token</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in rows %}
+
+                        <tr>
+
+                            <td>
+
+                                <div class="fw-semibold">
+                                    {{ row.name }}
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <span class="text-muted">
+                                    {{ row.username }}
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-info text-dark">
+
+                                    {{ row.subject }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ row.exam_date }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="small">
+
+                                    {{ row.start_time }}
+                                    -
+                                    {{ row.end_time }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <code>
+                    {{ row.student_id }}
+                </code>
+
+                            </td>
+
+                            <td>
+
+                                <code>
+                    {{ row.exam_id }}
+                </code>
+
+                            </td>
+
+                            <td>
+
+                                <small>
+
+                                    {{ row.question_id }}
+
+                                </small>
+
+                            </td>
+                            <td>
+
+                                <small>
+
+                                    {{ row.session_id }}
+
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-sm token-btn" onclick="copyToken(`{{ row.bearer_token }}`)">
+
+                                    <i class="bi bi-copy"></i>
+
+                                    Copy
+
+                                </button>
+
+                            </td>
+
+                            <td class="exam-status" data-student-id="{{ row.student_id }}"
+                                data-exam-id="{{ row.exam_id }}" data-token="{{ row.bearer_token }}">
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Checking...
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <button type="button" class="btn btn-sm btn-outline-info view-exam-details"
+                                        data-student-id="{{ row.student_id }}" data-exam-id="{{ row.exam_id }}">
+                                        <i class="bi bi-eye"></i> Exam Details
+                                    </button>
+
+                                    <a href="/phase-one/{{ row.id }}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-person-check-fill me-1"></i>
+                                        Phase 1
+                                    </a>
+
+                                    <a href="/phase-two/{{ row.id }}" class="btn btn-primary">
+                                        Phase 2
+                                    </a>
+
+                                    <a href="/phase-three/{{ row.id }}" class="btn btn-sm btn-success">
+                                        <i class="bi bi-send-check me-1"></i>
+                                        Phase 3
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="modal fade" id="examDetailsModal" tabindex="-1" aria-labelledby="examDetailsModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content border-0 shadow-lg" style="border-radius:16px; overflow:hidden;">
+
+                <!-- Header -->
+                <div class="modal-header text-white" style="background:linear-gradient(120deg,#4338ca,#2563eb);">
+
+                    <div>
+                        <h5 class="modal-title fw-bold" id="examDetailsModalLabel">
+                            <i class="bi bi-person-vcard me-2"></i>
+                            Exam Details
+                        </h5>
+                        <small class="text-white-50">
+                            Student examination and proctoring information
+                        </small>
+                    </div>
+
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body p-4">
+
+                    <!-- Summary Cards -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <small class="text-muted fw-semibold">
+                                    ONLINE DURATION
+                                </small>
+                                <h4 class="fw-bold text-primary mb-0" id="detailOnlineDuration">--:--:--</h4>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <small class="text-muted fw-semibold">
+                                    EXAM STATUS
+                                </small>
+                                <h5 class="fw-bold mb-0" id="detailExamStatus">--</h5>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <small class="text-muted fw-semibold">
+                                    EXAM DATE
+                                </small>
+                                <h6 class="fw-bold mb-0" id="detailExamDate">--</h6>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Student and Exam Information -->
+                    <h6 class="fw-bold text-primary mb-3">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Student & Exam Information
+                    </h6>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered table-hover align-middle">
+                            <tbody id="examBasicDetails"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Question Statistics -->
+                    <h6 class="fw-bold text-primary mb-3">
+                        <i class="bi bi-journal-check me-2"></i>
+                        Question Statistics
+                    </h6>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Question Type</th>
+                                    <th>Total Questions</th>
+                                    <th>Attempted</th>
+                                    <th>Remaining</th>
+                                </tr>
+                            </thead>
+                            <tbody id="examQuestionDetails"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Proctoring Information -->
+                    <h6 class="fw-bold text-primary mb-3">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Proctoring Information
+                    </h6>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered table-hover align-middle">
+                            <tbody id="examProctoringDetails"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Start Image -->
+                    <h6 class="fw-bold text-primary mb-3">
+                        <i class="bi bi-camera me-2"></i>
+                        Exam Start Image
+                    </h6>
+
+                    <div class="border rounded-3 p-3 bg-light">
+                        <div id="examStartImageDetails">
+                            <span class="text-muted">No start image available.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const examRecords = new Map();
+
+            // Your existing functions:
+            // apiFetch()
+            // getStartTime()
+            // showDetails()
+            // checkExam()
+
+            // ADD THIS AFTER showDetails() AND BEFORE THE CLOSING });
+            document.addEventListener("click", function (event) {
+
+                const button = event.target.closest(".view-exam-details");
+
+                if (!button) return;
+
+                console.log("Exam Details clicked");
+
+                const studentId = String(button.dataset.studentId);
+                const examId = String(button.dataset.examId);
+
+                const key = `${studentId}_${examId}`;
+
+                const record = examRecords.get(key);
+
+                if (!record) {
+                    console.warn("Record not found:", key);
+                    alert("Exam details are not loaded yet.");
+                    return;
+                }
+
+                showDetails(record);
+            });
+
+        });
+
+        $(document).ready(function () {
+
+            $('#examTable').DataTable({
+
+                pageLength: 25,
+
+                responsive: true,
+
+                order: [[3, "desc"]],
+
+                language: {
+
+                    search: "Search Records:",
+
+                    lengthMenu:
+                        "Show _MENU_ records",
+
+                    info:
+                        "Showing _START_ to _END_ of _TOTAL_ records",
+
+                    paginate: {
+
+                        previous: "←",
+
+                        next: "→"
+
+                    }
+
+                }
+
+            });
+
+        });
+
+        /* Copy Token */
+
+        async function refreshAllTokens() {
+
+            if (!confirm("Refresh bearer tokens for all students?")) {
+                return;
+            }
+
+            const btn = document.getElementById("refreshTokenBtn");
+
+            btn.disabled = true;
+            btn.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Refreshing Tokens...
+    `;
+
+            try {
+                const response = await fetch("/refresh-tokens", {
+                    method: "POST"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.status !== "success") {
+                    throw new Error(data.message || "Token refresh failed");
+                }
+
+                alert(
+                    `Token Refresh Completed!\n\n` +
+                    `Total Students: ${data.total_students}\n` +
+                    `Successful: ${data.refreshed}\n` +
+                    `Failed: ${data.failed}`
+                );
+
+                // Reload dashboard to display updated tokens
+                location.reload();
+
+            } catch (error) {
+                alert("Error: " + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `
+            <i class="bi bi-arrow-clockwise me-2"></i>
+            Refresh All Bearer Tokens
+        `;
+            }
+        }
+
+        function copyToken(token) {
+
+            navigator.clipboard.writeText(token);
+
+            const toast =
+                document.createElement("div");
+
+            toast.className =
+                "position-fixed top-0 end-0 m-3 alert alert-success shadow";
+
+            toast.style.zIndex = "9999";
+
+            toast.innerHTML =
+                "<strong>✓ Token Copied Successfully</strong>";
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+
+                toast.remove();
+
+            }, 2000);
+
+        }
+
+        /* Load Exam Status */
+
+        // document.addEventListener("DOMContentLoaded", async () => {
+
+        //     const BASE_URLS = [
+        //         "https://backendnew.subhartidistance.com",
+        //         "https://backend.subhartidistance.com"
+        //     ];
+
+        //     async function apiFetch(endpoint, options = {}) {
+
+        //         let lastError = null;
+
+        //         for (const base of BASE_URLS) {
+
+        //             try {
+
+        //                 const response = await fetch(base + endpoint, options);
+
+        //                 // Success
+        //                 if (response.ok) {
+        //                     return await response.json();
+        //                 }
+
+        //                 // Try next server
+        //                 if ([404, 500, 502, 503].includes(response.status)) {
+        //                     console.log(`Failed on ${base} (${response.status}), trying next...`);
+        //                     continue;
+        //                 }
+
+        //                 return await response.json();
+
+        //             } catch (err) {
+        //                 console.log(`${base} failed`, err);
+        //                 lastError = err;
+        //             }
+        //         }
+
+        //         throw lastError || new Error("Both servers failed.");
+        //     }
+
+        //     const statusCells = document.querySelectorAll(".exam-status");
+
+        //     for (const cell of statusCells) {
+
+        //         const studentId = cell.dataset.studentId;
+        //         const examId = cell.dataset.examId;
+        //         const token = cell.dataset.token;
+
+        //         try {
+
+        //             cell.innerHTML = `
+        //         <span class="badge bg-warning text-dark">
+        //             Checking...
+        //         </span>
+        //     `;
+
+        //             const data = await apiFetch(
+        //                 `/student/exam-status/${examId}?session_id=16`,
+        //                 {
+        //                     method: "GET",
+        //                     headers: {
+        //                         "Accept": "application/json",
+        //                         "Authorization": `Bearer ${token}`,
+        //                         "Device": "WEB",
+        //                         "Content-Type": "application/json",
+        //                         "Userid": studentId
+        //                     }
+        //                 }
+        //             );
+
+        //             if (data.status === "success") {
+
+        //                 cell.innerHTML = `
+        //             <span class="status-success">
+        //                 ✓ Completed
+        //             </span>
+        //         `;
+
+        //             } else {
+
+        //                 cell.innerHTML = `
+        //             <span class="status-danger">
+        //                 Pending
+        //             </span>
+        //         `;
+
+        //             }
+
+        //         } catch (err) {
+
+        //             console.error(err);
+
+        //             cell.innerHTML = `
+        //         <span class="status-danger">
+        //                 Pending
+        //             </span>
+        //     `;
+        //         }
+        //     }
+
+        // });
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const BASE_URLS = [
+                "https://backendnew.subhartidistance.com",
+                "https://backend.subhartidistance.com"
+            ];
+
+
+            const examRecords = new Map();
+
+            // API request - called only once per student
+            async function apiFetch(endpoint, options = {}) {
+
+                let lastError = null;
+
+                for (const base of BASE_URLS) {
+                    try {
+                        const response = await fetch(base + endpoint, options);
+
+                        if (response.ok) return await response.json();
+
+                        if ([404, 500, 502, 503].includes(response.status)) {
+                            continue;
+                        }
+
+                        if ([401, 403].includes(response.status)) {
+                            return { status: "token_expired" };
+                        }
+
+                        return await response.json();
+
+                    } catch (error) {
+                        lastError = error;
+                    }
+                }
+
+                throw lastError || new Error("Both servers failed.");
+            }
+
+            // Extract actual exam start time
+            function getStartTime(studentImages) {
+
+                try {
+                    const images = typeof studentImages === "string"
+                        ? JSON.parse(studentImages)
+                        : studentImages;
+
+                    const startImage = images?.find(
+                        image => image.type === "STUDENT_EXAM_START"
+                    );
+
+                    if (!startImage?.date || !startImage?.time) return null;
+
+                    const date = new Date(
+                        `${startImage.date} ${startImage.time}`
+                    );
+
+                    return Number.isNaN(date.getTime()) ? null : date;
+
+                } catch {
+                    return null;
+                }
+            }
+
+            // Calculate online duration
+            function getDuration(startTime) {
+                return Math.max(
+                    0,
+                    Math.floor((Date.now() - startTime.getTime()) / 1000)
+                );
+            }
+
+            function formatDuration(seconds) {
+
+                const hours = Math.floor(seconds / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                const remainingSeconds = seconds % 60;
+
+                return [
+                    hours,
+                    minutes,
+                    remainingSeconds
+                ].map(value => String(value).padStart(2, "0")).join(":");
+            }
+
+            // Determine status colour
+            function getStatus(duration) {
+
+                if (duration < 30 * 60) {
+                    return {
+                        label: "Under 30 Minutes",
+                        color: "bg-warning text-dark"
+                    };
+                }
+
+                if (duration > 120 * 60) {
+                    return {
+                        label: "Long Duration Alert",
+                        color: "bg-danger"
+                    };
+                }
+
+                return {
+                    label: "Online",
+                    color: "bg-success"
+                };
+            }
+
+            // Escape HTML
+            function escapeHtml(value) {
+                return String(value).replace(/[&<>"']/g, char => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                })[char]);
+            }
+
+            // View all exam details
+
+            function showDetails(record) {
+
+                const data = record.apiData.data || {};
+
+                const escapeHtml = value =>
+                    String(value ?? "N/A").replace(/[&<>"']/g, char => ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    })[char]);
+
+                const duration = formatDuration(record.duration);
+
+                // Summary
+                document.getElementById("detailOnlineDuration").textContent =
+                    duration;
+
+                document.getElementById("detailExamStatus").textContent =
+                    record.duration > 120 * 60
+                        ? "Long Duration Alert"
+                        : "Online";
+
+                document.getElementById("detailExamDate").textContent =
+                    data.date || "N/A";
+
+                // Basic exam information
+                const basicRows = [
+                    ["Student ID", data.user_id],
+                    ["Schedule Exam ID", data.schedule_exam_id],
+                    ["Session ID", data.session_id],
+                    ["Exam Date", data.date],
+                    ["Scheduled Start", `${data.start_hour || ""}:${data.start_minute || ""} ${data.start_meridiem || ""}`],
+                    ["Scheduled End", `${data.end_hour || ""}:${data.end_minute || ""} ${data.end_meridiem || ""}`],
+                    ["Actual Exam Start", record.startTime?.toLocaleString()],
+                    ["Current Time", new Date().toLocaleString()],
+                    ["Exam Till", data.exam_till_time_with_meridiem],
+                    ["Exam Till DateTime", data.exam_till],
+                    ["Unique ID", data.uniqueId]
+                ];
+
+                document.getElementById("examBasicDetails").innerHTML =
+                    basicRows.map(([label, value]) => `
+            <tr>
+                <th class="bg-light" style="width:40%">
+                    ${escapeHtml(label)}
+                </th>
+                <td>${escapeHtml(value)}</td>
+            </tr>
+        `).join("");
+
+                // Question statistics
+                const objectiveTotal = Number(data.total_objective_questions || 0);
+                const objectiveAttempted = Number(data.attempted_objective_questions || 0);
+
+                const subjectiveTotal = Number(data.total_subjective_questions || 0);
+                const subjectiveAttempted = Number(data.attempted_subjective_questions || 0);
+
+                const questionRows = [
+                    ["Objective", objectiveTotal, objectiveAttempted],
+                    ["Subjective", subjectiveTotal, subjectiveAttempted]
+                ];
+
+                document.getElementById("examQuestionDetails").innerHTML =
+                    questionRows.map(([type, total, attempted]) => `
+            <tr>
+                <td>${type}</td>
+                <td>${total}</td>
+                <td>${attempted}</td>
+                <td>${Math.max(0, total - attempted)}</td>
+            </tr>
+        `).join("");
+
+                // Proctoring details
+                const proctoringRows = [
+                    ["Tab Switch Count", data.tab_switch_count],
+                    ["Face Detection Count", data.face_detection_count],
+                    ["Frequent Movement Count", data.frequent_movement_count],
+                    ["Malicious Object Count", data.malicious_object_count],
+                    ["Face Mismatch Count", data.face_mismatch_count],
+                    ["Overall Proctoring Status", data.overall_proctoring_status],
+                    ["Pause Count", data.pause_count],
+                    ["Total Pause Seconds", data.total_pause_seconds]
+                ];
+
+                document.getElementById("examProctoringDetails").innerHTML =
+                    proctoringRows.map(([label, value]) => `
+            <tr>
+                <th class="bg-light" style="width:40%">
+                    ${escapeHtml(label)}
+                </th>
+                <td>${escapeHtml(value)}</td>
+            </tr>
+        `).join("");
+
+                // Exam start image details
+                let images = [];
+
+                try {
+                    images = typeof data.student_images === "string"
+                        ? JSON.parse(data.student_images)
+                        : (data.student_images || []);
+                } catch (error) {
+                    console.error("Student image parsing failed:", error);
+                }
+
+                const startImage = images.find(
+                    image => image.type === "STUDENT_EXAM_START"
+                );
+
+                document.getElementById("examStartImageDetails").innerHTML =
+                    startImage ? `
+            <div class="row g-3 align-items-start">
+
+                <div class="col-md-4">
+                    <img src="${escapeHtml(startImage.url)}"
+                         class="img-fluid rounded-3 border"
+                         alt="Student exam start image">
+                </div>
+
+                <div class="col-md-8">
+                    <table class="table table-sm table-bordered bg-white">
+                        <tr>
+                            <th>Date</th>
+                            <td>${escapeHtml(startImage.date)}</td>
+                        </tr>
+                        <tr>
+                            <th>Time</th>
+                            <td>${escapeHtml(startImage.time)}</td>
+                        </tr>
+                        <tr>
+                            <th>Location</th>
+                            <td>${escapeHtml(startImage.location)}</td>
+                        </tr>
+                        <tr>
+                            <th>Latitude</th>
+                            <td>${escapeHtml(startImage.latitude)}</td>
+                        </tr>
+                        <tr>
+                            <th>Longitude</th>
+                            <td>${escapeHtml(startImage.longitude)}</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        ` : `
+            <span class="text-muted">
+                No exam start image available.
+            </span>
+        `;
+
+                bootstrap.Modal.getOrCreateInstance(
+                    document.getElementById("examDetailsModal")
+                ).show();
+            }
+
+            // Update timer locally - no API calls
+            function updateTimer(cell, record) {
+
+                record.duration = getDuration(record.startTime);
+
+                const status = getStatus(record.duration);
+
+                const badge = cell.querySelector(".exam-status-badge");
+                const timer = cell.querySelector(".online-timer");
+
+                if (badge) {
+                    badge.className = `exam-status-badge badge ${status.color}`;
+                    badge.textContent = status.label;
+                }
+
+                if (timer) {
+                    timer.textContent = formatDuration(record.duration);
+                }
+            }
+
+            // Check exam status - only once
+            async function checkExam(cell) {
+
+                const studentId = cell.dataset.studentId;
+                const examId = cell.dataset.examId;
+                const token = cell.dataset.token;
+                const sessionId = cell.dataset.sessionId;
+
+                cell.innerHTML = `<span class="badge bg-warning text-dark">Checking...</span>`;
+
+                try {
+
+                    const response = await apiFetch(
+                        `/student/exam-status/${examId}?session_id=${sessionId}`,
+                        {
+                            method: "GET",
+                            headers: {
+                                "Accept": "application/json",
+                                "Authorization": `Bearer ${token}`,
+                                "Device": "WEB",
+                                "Content-Type": "application/json",
+                                "Userid": studentId
+                            }
+                        }
+                    );
+
+                    if (response.status === "token_expired") {
+                        cell.innerHTML = `<span class="badge bg-warning text-dark">Token Expired</span>`;
+                        return;
+                    }
+
+                    const apiData = response.data;
+
+                    // Completed status
+                    if (
+                        apiData.start_hour &&
+                        apiData.end_hour
+                    ) {
+                        cell.innerHTML = `
+                    <span class="badge bg-success">
+                        <i class="bi bi-check-circle-fill"></i> Completed
+                    </span>
+                `;
+                        return;
+                    }
+
+                    // Check actual exam start time
+                    const startTime = getStartTime(apiData.student_images);
+
+                    if (!startTime) {
+                        cell.innerHTML = `
+                    <span class="badge bg-secondary">
+                        Exam Not Started
+                    </span>
+                `;
+                        return;
+                    }
+
+                    if (!startTime) {
+                        cell.innerHTML = `<span class="badge bg-secondary">Exam Not Started</span>`;
+                        return;
+                    }
+
+                    const record = {
+                        studentId,
+                        examId,
+                        startTime,
+                        duration: getDuration(startTime),
+                        apiData: response
+                    };
+
+                    examRecords.set(`${studentId}_${examId}`, record);
+
+                    cell.innerHTML = `
+                <div class="d-flex flex-column gap-1">
+                    <span class="exam-status-badge badge"></span>
+
+                    <strong class="online-timer">00:00:00</strong>
+
+                    <button type="button"
+                            class="btn btn-sm btn-outline-primary view-exam-details">
+                        <i class="bi bi-eye"></i> View Details
+                    </button>
+                </div>
+            `;
+
+                    cell.querySelector(".view-exam-details")
+                        .addEventListener("click", () => showDetails(record));
+
+                    updateTimer(cell, record);
+
+                } catch (error) {
+
+                    console.error("Exam status error:", error);
+
+                    cell.innerHTML = `<span class="badge bg-secondary">API Unavailable</span>`;
+                }
+            }
+
+            // Initial API call - once only
+            const statusCells = document.querySelectorAll(".exam-status");
+
+            statusCells.forEach(cell => checkExam(cell));
+
+            // Update timers every second - no API calls
+            setInterval(() => {
+
+                statusCells.forEach(cell => {
+
+                    const key = `${cell.dataset.studentId}_${cell.dataset.examId}`;
+                    const record = examRecords.get(key);
+
+                    if (record) updateTimer(cell, record);
+
+                });
+
+            }, 1000);
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>
